@@ -1,0 +1,12 @@
+import { NewProgram, Program } from "@/interfaces/program.interface";
+
+// TODO Reto 1: getPrograms() -> GET /program, cacheado con "use cache", cacheLife y cacheTag("programs")
+
+// TODO Reto 2: getProgram(id) -> GET /program/:id, cacheado con las etiquetas "programs" y `program-${id}`.
+//   Debe devolver null cuando el programa no existe o el id no es valido (404 / 400)
+
+// TODO Reto 3: createProgram(program: NewProgram, token) -> POST /program
+
+// TODO Reto 4: assignStudents(programId, studentIds, token) -> PATCH /program/:id/students
+
+export type { NewProgram, Program };
