@@ -31,6 +31,13 @@ export async function getProgram(id: string) {
 
 // TODO Reto 3: createProgram(program: NewProgram, token) -> POST /program
 
+export async function createProgram(program: NewProgram, token: string) {
+  const { data } = await api.post<Program>("/program", program, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return data;
+}
+
 // TODO Reto 4: assignStudents(programId, studentIds, token) -> PATCH /program/:id/students
 
 export type { NewProgram, Program };
