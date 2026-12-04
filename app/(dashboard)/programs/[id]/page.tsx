@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getProgram } from "@/lib/program-api";
+import { AssignStudentsForm } from "@/components/programs/AssignStudentsForm";
 
 // TODO Reto 2: detalle del programa con sus estudiantes, generateMetadata y notFound()
 
@@ -42,12 +43,18 @@ async function ProgramDetail({ params }: Pick<PageProps<"/programs/[id]">, "para
           </ul>
         )}
       </section>
+
+        
+      <section className="space-y-2">
+        <h2 className="text-xl font-bold">Asignar estudiantes</h2>
+        <AssignStudentsForm programId={program.id} />
+      </section>
+
       </article>
 
   );
 }
 
-// TODO Reto 4: formulario para asignar estudiantes (AssignStudentsForm)
 
 export default function ProgramDetailPage({ params }: PageProps<"/programs/[id]">) {
   return (

@@ -2,6 +2,8 @@ import { NewProgram, Program } from "@/interfaces/program.interface";
 import { cacheLife, cacheTag } from "next/cache";
 import { api, ApiError } from "./api";
 
+export type { NewProgram, Program };
+
 // TODO Reto 1: getPrograms() -> GET /program, cacheado con "use cache", cacheLife y cacheTag("programs")
 
 export async function getPrograms(limit: number = 1000) {
@@ -40,4 +42,11 @@ export async function createProgram(program: NewProgram, token: string) {
 
 // TODO Reto 4: assignStudents(programId, studentIds, token) -> PATCH /program/:id/students
 
-export type { NewProgram, Program };
+export async function assignStudents(programId: string, studentIds: string[], token: string) {
+  const { data } = await api.patch<Program>(
+    `/program/${programId}/students`,
+    { studentIds },
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  return data;
+}
